@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enfermedades de Transmisión Sexual</title>
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.8);
+      backdrop-filter:blur(8px);
+      border-bottom:2px solid #00ffff;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 30px;
+    }
+
+    .logo{
+      font-size:1.5rem;
+      font-weight:bold;
+      color:#00ffff;
+      text-shadow:0 0 10px #00ffff;
+    }
+
+    /* ===== MENÚ ===== */
+    .nav-links{
+      display:flex;
+      gap:20px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#ff00ff;
+      text-shadow:0 0 10px #ff00ff;
+    }
+
+    /* ===== HAMBURGUESA ===== */
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      cursor:pointer;
+    }
+
+    .hamburger span{
+      width:25px;
+      height:3px;
+      background:#00ffff;
+      margin:4px;
+      transition:0.3s;
+      box-shadow:0 0 10px #00ffff;
+    }
+
+    /* ===== HERO ===== */
+    .hero{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      background:linear-gradient(135deg,#0f172a,#111827,#1e1b4b);
+    }
+
+    .hero-content h1{
+      font-size:4rem;
+      color:#00ffff;
+      text-shadow:0 0 20px #00ffff;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      max-width:700px;
+      margin:auto;
+      font-size:1.2rem;
+      color:#ddd;
+    }
+
+    /* ===== SECCIONES ===== */
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:2.5rem;
+      margin-bottom:40px;
+      color:#ff00ff;
+      text-shadow:0 0 15px #ff00ff;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#111827;
+      border:2px solid #00ffff;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.4s;
+      box-shadow:0 0 15px #00ffff44;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px #ff00ff;
+      border-color:#ff00ff;
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      color:#00ffff;
+      margin-bottom:15px;
+      text-shadow:0 0 10px #00ffff;
+    }
+
+    .card-content p{
+      color:#ddd;
+      line-height:1.6;
+    }
+
+    /* ===== FOOTER ===== */
+    footer{
+      text-align:center;
+      padding:20px;
+      border-top:2px solid #00ffff;
+      background:#000;
+      color:#aaa;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:768px){
+
+      .nav-links{
+        position:absolute;
+        top:70px;
+        right:-100%;
+        width:220px;
+        height:calc(100vh - 70px);
+        background:#0f172a;
+        flex-direction:column;
+        align-items:center;
+        padding-top:40px;
+        transition:0.5s;
+      }
+
+      .nav-links.active{
+        right:0;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      .hero-content h1{
+        font-size:2.5rem;
+      }
+
+      .hero-content p{
+        font-size:1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">ETS Neon</div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#concepto">Concepto</a></li>
+        <li><a href="#enfermedades">Enfermedades</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h1>Enfermedades de Transmisión Sexual</h1>
+      <p>
+        Las ETS son infecciones que se transmiten principalmente mediante contacto sexual.
+        La educación y la prevención son fundamentales para cuidar la salud.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONCEPTO -->
+  <section id="concepto">
+    <h2 class="section-title">¿Qué son las ETS?</h2>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop" alt="Concepto ETS">
+        <div class="card-content">
+          <h3>Definición</h3>
+          <p>
+            Las enfermedades de transmisión sexual son infecciones causadas por bacterias,
+            virus o parásitos que se transmiten durante las relaciones sexuales.
+            Algunas pueden prevenirse utilizando protección y realizando chequeos médicos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENFERMEDADES -->
+  <section id="enfermedades">
+    <h2 class="section-title">3 Enfermedades Comunes</h2>
+
+    <div class="cards">
+
+      <!-- VIH -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1579165466741-7f35e4755660?q=80&w=1200&auto=format&fit=crop" alt="VIH">
+        <div class="card-content">
+          <h3>VIH / Sida</h3>
+          <p>
+            El VIH es un virus que afecta el sistema inmunológico.
+            Puede transmitirse por relaciones sexuales sin protección,
+            sangre contaminada o de madre a hijo.
+          </p>
+        </div>
+      </div>
+
+      <!-- SIFILIS -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1600959907703-125ba1374a12?q=80&w=1200&auto=format&fit=crop" alt="Sífilis">
+        <div class="card-content">
+          <h3>Sífilis</h3>
+          <p>
+            La sífilis es una infección bacteriana que inicia con llagas
+            indoloras. Si no se trata, puede causar daños graves en órganos
+            y el sistema nervioso.
+          </p>
+        </div>
+      </div>
+
+      <!-- GONORREA -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1581594549595-35f6edc7b762?q=80&w=1200&auto=format&fit=crop" alt="Gonorrea">
+        <div class="card-content">
+          <h3>Gonorrea</h3>
+          <p>
+            La gonorrea es una infección causada por bacterias.
+            Puede afectar los genitales, el recto y la garganta.
+            Se previene usando preservativos.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 | Página educativa sobre ETS</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
